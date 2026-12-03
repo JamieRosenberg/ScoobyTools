@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grant_needed">One-off setup from a computer:\n\nadb shell pm grant --user 0 io.github.jamierosenberg.scoobytools android.permission.WRITE_SECURE_SETTINGS</string>
+</resources>

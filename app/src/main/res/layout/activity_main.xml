@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:filterTouchesWhenObscured="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout style="@style/Row" android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@null"
+                android:src="@mipmap/ic_launcher" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="ScoobyTools"
+                android:textAppearance="?android:attr/textAppearanceLarge" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/grant"
+            style="@style/Card"
+            android:text="@string/grant_needed"
+            android:textIsSelectable="true"
+            android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/debugCard" style="@style/Card" android:orientation="vertical">
+            <TextView style="@style/CardTitle" android:text="Debugging" />
+            <Switch android:id="@+id/usb" style="@style/CardSwitch" android:text="USB debugging" />
+            <Switch android:id="@+id/wifi" style="@style/CardSwitch" android:text="Wi-Fi debugging" />
+            <TextView android:id="@+id/devOptions" style="@style/Now" android:paddingVertical="8dp" android:text="Developer options ›" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/displayCard" style="@style/Card" android:orientation="vertical">
+            <TextView style="@style/CardTitle" android:text="Display" />
+            <LinearLayout style="@style/Row">
+                <TextView style="@style/RowName" android:text="Width" />
+                <TextView android:id="@+id/width" style="@style/RowValue" />
+            </LinearLayout>
+            <LinearLayout style="@style/Row" android:layout_marginTop="6dp">
+                <TextView style="@style/RowName" android:text="Font" />
+                <TextView android:id="@+id/font" style="@style/RowValue" />
+            </LinearLayout>
+            <LinearLayout style="@style/Buttons">
+                <Button android:id="@+id/adjust" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Adjust" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

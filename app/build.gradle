@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+}
+
+// keystore.properties (gitignored) holds only storeFile and keyAlias. The password is never on disk:
+// build.sh asks for it and passes it in SCOOBY_KEYSTORE_PASSWORD.
+def keystoreProperties = new Properties()
+def keystoreFile = rootProject.file('keystore.properties')
+if (keystoreFile.exists()) keystoreProperties.load(keystoreFile.newInputStream())
+def keystorePassword = System.getenv('SCOOBY_KEYSTORE_PASSWORD')
+def canSign = keystoreFile.exists() && keystorePassword
+
+android {
+    namespace 'io.github.jamierosenberg.scoobytools'
+    buildToolsVersion '36.1.0'
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 1
+        }
+    }
+    defaultConfig {
+        applicationId 'io.github.jamierosenberg.scoobytools'
+        minSdk 35
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            if (canSign) {
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystorePassword
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystorePassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            vcsInfo { include = false } // keeps builds reproducible
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            // Unsigned without the key or password; build.sh refuses to ship an unsigned APK
+            if (canSign) signingConfig signingConfigs.release
+        }
+    }
+    // Leaner APK: AGP 9's built-in Kotlin adds kotlin_builtins metadata this Java app never reads.
+    packaging {
+        resources { excludes += 'kotlin/**' }
+    }
+    // F-Droid rejects the encrypted dependency block; it also breaks reproducible builds.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Only runtime library: lets the app reach IWindowManager's hidden density methods (Apache-2.0)
+    implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.1'
+    testImplementation 'junit:junit:4.13.2'
+}

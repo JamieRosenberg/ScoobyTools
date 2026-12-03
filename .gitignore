@@ -1,0 +1,17 @@
+.gradle/
+build/
+app/build/
+builds/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+.superpowers/
+.idea/
+*.iml
+.DS_Store
+
+# maintainer-only files, kept out of this repo
+docs/
+/art/
+/tools/

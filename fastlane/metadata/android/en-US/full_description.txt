@@ -1,0 +1,12 @@
+Small, offline tools for things you'd normally do from a computer over adb, each with a quick-settings tile.
+
+<b>Debug tile</b>: each tap flips one switch, Off → USB → USB + Wi-Fi → Wi-Fi → Off. The tile always shows what the system really has on.
+
+<b>Size tile</b>: shows the current display size and font size. Tap it for a pop-up with two stepped sliders. Nothing changes until you press Apply, and a display-size change asks "Keep this size?" and goes back after 10 seconds unless you tap Keep, so you can't get stuck with an unusable screen. You can edit the slider steps.
+
+<b>One-off setup</b>: the app needs WRITE_SECURE_SETTINGS, which only adb can grant:
+adb shell pm grant io.github.jamierosenberg.scoobytools android.permission.WRITE_SECURE_SETTINGS
+
+<b>Privacy</b>: no internet permission, no background service, no tracking. Only the system can use the tiles, and other apps can't open the app's screens.
+
+<b>Note</b>: live display-size changes use a hidden Android API, reached with the AndroidHiddenApiBypass library. A future Android update could break that part; the debugging and font tools don't depend on it. Tested on Android 16.

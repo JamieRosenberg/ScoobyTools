@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:filterTouchesWhenObscured="true"
+    android:orientation="vertical"
+    android:padding="20dp">
+    <TextView style="@style/Now" android:text="Width steps (dp), comma-separated" />
+    <EditText android:id="@+id/widths" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:importantForAutofill="no" />
+    <TextView style="@style/Now" android:layout_marginTop="8dp" android:text="Font steps" />
+    <EditText android:id="@+id/fonts" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:importantForAutofill="no" />
+    <TextView android:id="@+id/stepsError" style="@style/Now" android:visibility="gone" android:textColor="#FFE57373" />
+</LinearLayout>
