@@ -1,0 +1,2 @@
+New Keyboard tile: shows the active keyboard and opens Android's keyboard picker.
+Status-bar icons are now readable on the light theme.

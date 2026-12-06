@@ -4,6 +4,12 @@
 
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
+    <!-- Lets the Keyboard tile read the names of the installed keyboards -->
+    <queries>
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="false"
@@ -29,6 +35,14 @@
             android:exported="false"
             android:taskAffinity=""
             android:theme="@style/Theme.ScoobyTools.Popup" />
+        <activity
+            android:name=".KeyboardPickerActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:windowSoftInputMode="stateAlwaysHidden" />
         <service
             android:name=".DebugTile"
             android:exported="true"
@@ -44,6 +58,16 @@
             android:exported="true"
             android:icon="@drawable/ic_size"
             android:label="Size"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".KeyboardTile"
+            android:exported="true"
+            android:icon="@drawable/ic_keyboard"
+            android:label="Keyboard"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />

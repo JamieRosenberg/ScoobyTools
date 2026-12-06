@@ -1,1 +1,1 @@
-Quick-settings tiles for USB/Wi-Fi debugging, display size and font size
+Quick-settings tiles for adb debugging, display size, font size and keyboard
